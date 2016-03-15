@@ -6,6 +6,7 @@
 There are **8** tables in total in the client-side local DB. When the Internet connection to server is not available, user generated data is stored in the local DB first. At a later time, when the Internet connection is restored, we synchronize the local DB with server.
 
 The **8** tables are 
+- Users
 - activities
 - activity_tracks
 - sleep_disturbances
@@ -13,7 +14,6 @@ The **8** tables are
 - sleep_track_disturbances
 - sleep_track_rituals
 - sleep_tracks
-- users
 
 
 ## Table *Users*
@@ -34,11 +34,17 @@ Every time the `StartActivity` runs, its `onRequestEndListener` will check the v
 
 **activities** table tracks before-bed activity categories.
 
-**Insert activities**: There are two functions `insertActivities()` and `insertInto_ActivityDB()` in the `dbHelper_local` class. We add newly created activity into local DB in the `actionItemClickListener` of class `AddActivityView`.
+**Insert activities**: There are two functions `insertActivities()` and `insertInto_ActivityDB()` in the `dbHelper_local` class. We add newly created activity category into local DB in the `actionItemClickListener` of class `AddActivityView`.
 
 
-**Find activities**: The `dbHelper_local` class also has a helper function `findActivities()` which check whether the given *activity name* is already inserted into database.
+**Find activities**: The `dbHelper_local` class also has a helper function `findActivities()` which check whether the given *activity category* is already inserted into database.
 
 
-**Insert Activities without redundancy**: The `insertInto_ActivityDB()` function from `dbHelper_local` will check the existence of given activity first with `dbHelper_local::findActivities()`.
+**Insert Activities without redundancy**: The `insertInto_ActivityDB()` function from `dbHelper_local` will first check the existence of given activity category with `dbHelper_local::findActivities()`.
 
+
+## Table *activity_tracks*
+
+Table *activity_tracks* contains all activities falling in various categories.
+
+**Insert activity_tracks**: There are two functions `insertActivityTracks()` and `insertInto_ActivityTrackDB()` in the `dbHelper_local` class. We add newly created activity into local DB in the `actionItemClickListener` of class `AddActivityView`.
