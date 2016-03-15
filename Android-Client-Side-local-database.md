@@ -16,7 +16,7 @@ The **8** tables are
 - users
 
 
-## Table **Users**
+## Table *Users*
 
 Tract the registered user of the current cellphone.
 
@@ -28,3 +28,17 @@ The `StartActivity` class has a `goUserInfoRegister` function, which opens the `
 
 **Add user to local DB if missing**:
 Every time the `StartActivity` runs, its `onRequestEndListener` will check the validity of current user with remote server. In the listener, we insert the new user if it is missing from local DB, by calling `dbHelper_local.insertUser()`.
+
+
+## Table *activities*
+
+**activities** table tracks before-bed activity categories.
+
+**Insert activities**: There are two functions `insertActivities()` and `insertInto_ActivityDB()` in the `dbHelper_local` class. We add newly created activity into local DB in the `actionItemClickListener` of class `AddActivityView`.
+
+
+**Find activities**: The `dbHelper_local` class also has a helper function `findActivities()` which check whether the given *activity name* is already inserted into database.
+
+
+**Insert Activities without redundancy**: The `insertInto_ActivityDB()` function from `dbHelper_local` will check the existence of given activity first with `dbHelper_local::findActivities()`.
+
