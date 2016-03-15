@@ -65,3 +65,10 @@ Table *sleep_disturbances* tracks all disturbance category.
 
 **Add sleep_disturbances**: In the setting menu, we can edit *sleep disturbances*. I call the `dbHelper_local::insertSleepDisturbances()` in the `addActivityBtnClickListener` of `AddSleepDisturbActivity` class.
 
+
+
+## Table *sleep_rituals*
+
+Table *sleep_rituals* tracks all ritual category.
+
+**Add sleep_rituals**: In the setting menu, we can edit *sleep rituals*. I call the `dbHelper_local::insertSleepRituals()` in the `addActivityBtnClickListener` of `AddBeforeBedActActivity` class.
