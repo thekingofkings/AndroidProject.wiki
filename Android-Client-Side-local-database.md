@@ -56,3 +56,12 @@ Table *activity_tracks* contains all activities falling in various categories.
 Table *sleep_tracks* contains all sleep tracks.
 
 **Insert sleep tracks**: In the `AddSleepDiaryActivity` class, there is an `updateDate()` function, which puts the sleep tract data into both remote server and local database. The inserting to local DB is implemented by `dbHelper_local.insertSleep_tracks`.
+
+
+
+## Table *sleep_disturbances*
+
+Table *sleep_disturbances* tracks all disturbance category.
+
+**Add sleep_disturbances**: In the setting menu, we can edit *sleep disturbances*. I call the `dbHelper_local::insertSleepDisturbances()` in the `addActivityBtnClickListener` of `AddSleepDisturbActivity` class.
+
