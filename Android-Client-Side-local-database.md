@@ -9,11 +9,11 @@ The **8** tables are
 - Users
 - activities
 - activity_tracks
+- sleep_tracks
 - sleep_disturbances
 - sleep_rituals
 - sleep_track_disturbances
 - sleep_track_rituals
-- sleep_tracks
 
 
 ## Table *Users*
@@ -48,3 +48,11 @@ Every time the `StartActivity` runs, its `onRequestEndListener` will check the v
 Table *activity_tracks* contains all activities falling in various categories.
 
 **Insert activity_tracks**: There are two functions `insertActivityTracks()` and `insertInto_ActivityTrackDB()` in the `dbHelper_local` class. We add newly created activity into local DB in the `actionItemClickListener` of class `AddActivityView`.
+
+
+
+## Table *sleep_tracks*
+
+Table *sleep_tracks* contains all sleep tracks.
+
+**Insert sleep tracks**: In the `AddSleepDiaryActivity` class, there is an `updateDate()` function, which puts the sleep tract data into both remote server and local database. The inserting to local DB is implemented by `dbHelper_local.insertSleep_tracks`.
