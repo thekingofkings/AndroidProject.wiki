@@ -16,3 +16,15 @@ The **8** tables are
 - users
 
 
+## Table **Users**
+
+Tract the registered user of the current cellphone.
+
+**User registration**: 
+The `StartActivity` class has a `goUserInfoRegister` function, which opens the `UserInfoRegister` activity. This class will receive register input from user and create a new user in remote server. We add `dbHelper_local.insertUser` in the end of `onSaveClickListener` to save the user into local DB as well.
+
+
+**Offline mode**: Each time the *sleep tight* program resumes, it will check the validity of current user. To do so, it first check the remote server. When the remote server failed, it check the local DB. In `StartActivity` there is a `userInLocalDB()` function, which judges whether the user is in the local DB. Essentially, it reads the local database and finds the current user ID with `dbHelper_local.curUserID()`.
+
+**Add user to local DB if missing**:
+Every time the `StartActivity` runs, its `onRequestEndListener` will check the validity of current user with remote server. In the listener, we insert the new user if it is missing from local DB, by calling `dbHelper_local.insertUser()`.
