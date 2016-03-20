@@ -12,8 +12,9 @@ The **8** tables are
 - sleep_tracks
 - sleep_disturbances
 - sleep_rituals
-- sleep_track_disturbances
 - sleep_track_rituals
+- sleep_track_disturbances
+
 
 
 ## Table *Users*
@@ -76,6 +77,17 @@ Table *sleep_rituals* tracks all ritual category.
 
 **Add sleep_rituals when adding sleep tracks**: when adding a new **sleep tracks**, the users are required to select a list of **sleep_rituals** to add as well. In the function `updateData()` of `AddSleepDiaryActivity` class, the selected rituals in variable `Pie.getInst().beforeBedActArr` are sent to server and saved to local DB.  
 
-- The `dbHelper_local::findSleepRituals()` is called on each ritual. If the ritual does not exist, `-1` is returned. Otherwise, the corresponding `row id` is returned.
-- If the ritual does not exist, use `dbHelper_local::insertSleepRituals()` to insert the new ritual. This function returns the `row id` of newly added ritual.
+- The `dbHelper_local::findSleepRituals()` is called on each ritual. If the ritual does not exist, `-1` is returned. Otherwise, the corresponding `sleep_ritual_id` is returned.
+- If the ritual does not exist, use `dbHelper_local::insertSleepRituals()` to insert the new ritual. This function returns the `sleep_ritual_id` of newly added ritual.
+
+
+## Table *sleep_track_rituals*
+
+Table *sleep_track_rituals* is a cross-reference table tracks the many-to-many relations between *sleep_tracks* and *sleep_rituals*. In the function `updateData()` of `AddSleepDiaryActivity` class, the selected rituals are stored in variable `Pie.getInst().beforeBedActArr`, which is an `ArrayList<String>`. We iterate through the list and add each `sleep_track_ritual` into local DB.
+
+**Add sleep_track_rituals**: call `dbHelper_local::insertSleepTrackRituals()` inside the function `updateData()` of class `AddSleepDiaryActivity`.
+
+- insert `sleep_tracks` first and get its id `sleep_track_id`
+- The `dbHelper_local::findSleepRituals()` is called on each ritual. If the ritual does not exist, `-1` is returned. Otherwise, the corresponding `sleep_ritual_id` is returned.
+- If the ritual does not exist, use `dbHelper_local::insertSleepRituals()` to insert the new ritual. This function returns the `sleep_ritual_id` of newly added ritual.
 - The `dbHelper_local::insertSleepTrackRituals()` is called to insert an `sleep_tract_rituals` object into local DB.
