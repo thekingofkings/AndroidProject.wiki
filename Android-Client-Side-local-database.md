@@ -91,3 +91,11 @@ Table *sleep_track_rituals* is a cross-reference table tracks the many-to-many r
 - The `dbHelper_local::findSleepRituals()` is called on each ritual. If the ritual does not exist, `-1` is returned. Otherwise, the corresponding `sleep_ritual_id` is returned.
 - If the ritual does not exist, use `dbHelper_local::insertSleepRituals()` to insert the new ritual. This function returns the `sleep_ritual_id` of newly added ritual.
 - The `dbHelper_local::insertSleepTrackRituals()` is called to insert an `sleep_tract_rituals` object into local DB.
+
+
+
+## Table *sleep_track_disturbances*
+
+Table *sleep_track_disturbances* is a cross-reference table tracks the many-to-many relations between *sleep_tracks* and *sleep_disturbances*. 
+
+*This table is almost the same with `sleep_track_rituals` table.* In the function `updateData()` of `AddSleepDiaryActivity` class, the selected rituals are stored in variable `Pie.getInst().sleepDisturbArr`, which is an `ArrayList<String>`. We iterate through the list and add each `sleep_track_disturbances` into local DB.
