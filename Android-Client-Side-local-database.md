@@ -71,4 +71,11 @@ Table *sleep_disturbances* tracks all disturbance category.
 
 Table *sleep_rituals* tracks all ritual category.
 
-**Add sleep_rituals**: In the setting menu, we can edit *sleep rituals*. I call the `dbHelper_local::insertSleepRituals()` in the `addActivityBtnClickListener` of `AddBeforeBedActActivity` class.
+**Add sleep_rituals in Settings**: In the setting menu, we can edit *sleep rituals*. I call the `dbHelper_local::insertSleepRituals()` in the `addActivityBtnClickListener` of `AddBeforeBedActActivity` class. When we add new **sleep rituals** in the **Settings** menu, this is the place that also puts the new ritual into local DB.
+
+
+**Add sleep_rituals when adding sleep tracks**: when adding a new **sleep tracks**, the users are required to select a list of **sleep_rituals** to add as well. In the function `updateData()` of `AddSleepDiaryActivity` class, the selected rituals in variable `Pie.getInst().beforeBedActArr` are sent to server and saved to local DB.  
+
+- The `dbHelper_local::findSleepRituals()` is called on each ritual. If the ritual does not exist, `-1` is returned. Otherwise, the corresponding `row id` is returned.
+- If the ritual does not exist, use `dbHelper_local::insertSleepRituals()` to insert the new ritual. This function returns the `row id` of newly added ritual.
+- The `dbHelper_local::insertSleepTrackRituals()` is called to insert an `sleep_tract_rituals` object into local DB.
