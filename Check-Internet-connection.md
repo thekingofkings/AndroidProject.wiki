@@ -7,7 +7,7 @@ There is a utility function `SystemUtil.isConnectNetwork()` that tests the avail
 
 
 
-## User registration test
+## User registration check
 
 The `SystemUtil.isConnectNetwork` is first called in the `StartActivity::onResume()`. Here, it tests the Internet connection to decide whether the user is registered or not.
 
