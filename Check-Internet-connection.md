@@ -48,3 +48,5 @@ In the `AddSleepDisturbActivity::addActivityBtnClickListener()`.
      _controller.requestAddSleepDisturb(disturbName);
 
 adds new disturbance to remote server.
+
+Before both communication with remote server, we check the Internet availability.
