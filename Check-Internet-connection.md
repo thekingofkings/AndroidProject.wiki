@@ -27,9 +27,24 @@ We add the `SystemUtil.isConnectNetwork()` check before it.
 
 In the `AddSleepDiaryActivity::updateData()`, the following line add `sleep_tracks`, `sleep_track_rituals`, and `sleep_track_disturbance` into remote server.
 
-     _sleepCtrl.requestAddSleepInfo(strToBedTime, _sleepLetency, strWakeUpTime, strOutBedTime, 
-          strDiaryDate, sleepQuality, kAwakeCount, awakeDuration, Pie.getInst().beforeBedActIdArr,
-          Pie.getInst().sleepDisturbIdArr);
+     _sleepCtrl.requestAddSleepInfo(strToBedTime, _sleepLetency, strWakeUpTime, 
+          strOutBedTime, strDiaryDate, sleepQuality, kAwakeCount, awakeDuration,
+          Pie.getInst().beforeBedActIdArr, Pie.getInst().sleepDisturbIdArr);
 
 Now we add the Internet check widget before it.
 
+
+## Settings - add *sleep_rituals* or *sleep_disturbances*
+
+In the `AddBeforeBedActActivity::addActivityBtnClickListener()`. 
+     
+     _controller.requestAddBeforeBedAct(ritualName);
+
+adds new ritual to remote server.
+
+
+In the `AddSleepDisturbActivity::addActivityBtnClickListener()`. 
+     
+     _controller.requestAddSleepDisturb(disturbName);
+
+adds new disturbance to remote server.
